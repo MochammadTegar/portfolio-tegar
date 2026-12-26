@@ -104,6 +104,7 @@ export default function Home() {
   const heroRef = useRef(null);
   const bigMoveRef = useRef(null);
   const photoMoveRef = useRef(null);
+  const photoShadeRef = useRef(null);
   const titleLeftRef = useRef(null);
   const titleRightRef = useRef(null);
   const heroLabelRef = useRef(null);
@@ -278,7 +279,8 @@ export default function Home() {
       const split = p * window.innerWidth * 0.45;
 
       photoMoveRef.current.style.transform = `translateY(${y * 0.3}px) scale(${1 - p * 0.18})`;
-      photoMoveRef.current.style.filter = `brightness(${1 - p * 0.6})`;
+      // meredup pakai lapisan gelap (lebih ringan dari filter, jadi scroll tetap mulus)
+      photoShadeRef.current.style.opacity = (p * 0.6).toFixed(3);
       bigMoveRef.current.style.transform = `translateY(${-y * 0.12}px)`;
       bigMoveRef.current.style.opacity = 1 - p * 0.9;
       titleLeftRef.current.style.transform = `translateX(${-split}px)`;
@@ -569,6 +571,8 @@ export default function Home() {
                 className={styles.photo}
                 unoptimized
               />
+              {/* lapisan gelap berbentuk badan, untuk efek meredup saat scroll */}
+              <div className={styles.photoShade} ref={photoShadeRef} aria-hidden="true" />
             </div>
           </div>
 

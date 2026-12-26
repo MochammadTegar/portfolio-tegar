@@ -292,12 +292,23 @@
   transform: translateX(-50%);
   pointer-events: none;
 }
-/* pembungkus untuk efek scroll (foto tertinggal, mengecil, meredup) */
+/* pembungkus untuk efek scroll (foto tertinggal dan mengecil) */
 .photoMove {
   position: absolute;
   inset: 0;
   transform-origin: 50% 100%;
-  will-change: transform, filter;
+  will-change: transform;
+}
+/* lapisan gelap seukuran badan di foto (meredup saat scroll, ringan untuk HP) */
+.photoShade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  -webkit-mask: url("/sopan.webp") center bottom / contain no-repeat;
+  mask: url("/sopan.webp") center bottom / contain no-repeat;
+  will-change: opacity;
+  pointer-events: none;
 }
 .photo {
   object-fit: contain;
