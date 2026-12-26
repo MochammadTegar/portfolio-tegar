@@ -1127,20 +1127,32 @@ function Certificates({ lang }) {
     let busy = false;
     let timer = 0;
 
-    function place() {
+    // semua posisi kartu memakai urutan transform yang sama,
+    // jadi browser bisa menggeser kartu dengan mulus (tidak melompat / miring aneh)
+    function pose({ x = "0px", y = "0px", s = 1, r = 0, rx = 0, ry = 0 } = {}) {
+      return `perspective(1400px) translate(${x}, ${y}) scale(${s}) rotate(${r}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+
+    function spot(k) {
+      if (k === 0) return pose({ rx: tilt.y, ry: tilt.x });
+      const side = k % 2 ? -1 : 1;
+      return pose({
+        x: `${side * k * 14}px`,
+        y: `${-k * 22}px`,
+        s: 1 - k * 0.05,
+        r: side * (1.5 + k * 1.2),
+      });
+    }
+
+    function place(skip) {
       order.forEach((index, k) => {
         const card = cards[index];
+        if (card === skip) return;
         card.dataset.top = k === 0 ? "1" : "";
         card.style.zIndex = total - k;
         card.style.opacity = k > 3 ? 0 : 1;
         card.style.setProperty("--dark", (k * 0.22).toFixed(2));
-
-        if (k === 0) {
-          card.style.transform = `perspective(1400px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`;
-        } else {
-          const side = k % 2 ? -1 : 1;
-          card.style.transform = `translate(${side * k * 14}px, ${-k * 22}px) scale(${1 - k * 0.05}) rotate(${side * (1.5 + k * 1.2)}deg)`;
-        }
+        card.style.transform = spot(k);
       });
       setTop(order[0]);
     }
@@ -1149,7 +1161,8 @@ function Certificates({ lang }) {
       cards.forEach((card) => (card.dataset.flipped = ""));
     }
 
-    // kartu depan terlempar, lalu pindah ke paling belakang
+    // kartu depan terlempar, kartu lain langsung maju bersamaan,
+    // lalu kartu yang terlempar diam-diam pindah ke paling belakang
     function next(dir = 1) {
       if (busy) return;
       busy = !calm;
@@ -1163,14 +1176,20 @@ function Certificates({ lang }) {
         place();
         return;
       }
-      card.style.transform = `translate(${dir * 125}%, 8%) rotate(${dir * 22}deg)`;
+      card.dataset.top = "";
+      card.style.zIndex = total + 1;
+      card.style.transform = pose({ x: `${dir * 125}%`, y: "8%", r: dir * 22 });
       card.style.opacity = 0;
-      setTop(order[0]);
+      place(card);
       timer = setTimeout(() => {
+        // sudah tidak terlihat: pindah ke belakang tanpa animasi
+        card.dataset.drag = "1";
         card.dataset.flipped = "";
         place();
+        card.getBoundingClientRect();
+        card.dataset.drag = "";
         busy = false;
-      }, 280);
+      }, 500);
     }
 
     // kartu paling belakang masuk lagi dari kiri
@@ -1184,7 +1203,7 @@ function Certificates({ lang }) {
       if (!calm) {
         card.dataset.drag = "1";
         card.style.zIndex = total + 1;
-        card.style.transform = "translate(-125%, 8%) rotate(-22deg)";
+        card.style.transform = pose({ x: "-125%", y: "8%", r: -22 });
         card.style.opacity = 0;
         card.getBoundingClientRect();
         card.dataset.drag = "";
@@ -1203,7 +1222,7 @@ function Certificates({ lang }) {
 
       if (drag) {
         drag.dx = event.clientX - drag.x;
-        card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 16}deg)`;
+        card.style.transform = pose({ x: `${drag.dx}px`, r: drag.dx / 16 });
         return;
       }
       if (event.pointerType !== "mouse" || busy || calm) return;
@@ -1213,7 +1232,7 @@ function Certificates({ lang }) {
       const y = (event.clientY - box.top) / box.height;
       tilt = { x: (x - 0.5) * 6, y: (0.5 - y) * 5 };
       card.dataset.hover = "1";
-      card.style.transform = `perspective(1400px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`;
+      card.style.transform = spot(0);
     }
 
     function handleLeave() {

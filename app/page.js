@@ -260,9 +260,12 @@ export default function Home() {
   }, []);
 
   // EFEK SCROLL HOME KE ABOUT:
-  // foto tertinggal sambil mengecil dan meredup, judul membelah, nama naik
+  // foto tertinggal sambil mengecil dan meredup, judul membelah, nama naik.
+  // Browser modern: dijalankan CSS (animation-timeline di page.module.css) supaya mulus di HP.
+  // Browser lama: dihitung di sini setiap frame.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (CSS.supports("animation-timeline: view()")) return;
 
     let frame = 0;
 

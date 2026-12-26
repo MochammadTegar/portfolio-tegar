@@ -1066,3 +1066,97 @@
     display: none;
   }
 }
+/* ========================================
+   EFEK SCROLL HOME KE ABOUT (dijalankan browser, bukan JavaScript)
+   foto tertinggal + mengecil + meredup, PORTFOLIO naik memudar,
+   judul membelah, nama naik. Dikerjakan kartu grafis, jadi mulus di HP.
+   Browser lama tetap memakai hitungan JavaScript di page.js.
+======================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline: --hero block;
+    }
+    .photoMove,
+    .photoShade,
+    .bigMove,
+    .titleLeft,
+    .titleRight,
+    .heroLabel {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .photoMove {
+      animation-name: scrollPhoto;
+    }
+    .photoShade {
+      animation-name: scrollShade;
+    }
+    .bigMove {
+      animation-name: scrollBig;
+    }
+    .titleLeft {
+      animation-name: scrollTitleLeft;
+    }
+    .titleRight {
+      animation-name: scrollTitleRight;
+    }
+    .heroLabel {
+      animation-name: scrollLabel;
+    }
+    /* nama punya animasi masuk sendiri, jadi keduanya dijalankan bersamaan */
+    .heroEntrance .heroLabel {
+      animation:
+        heroRise 900ms cubic-bezier(0.22, 1, 0.36, 1) 1600ms both,
+        scrollLabel linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
+}
+@keyframes scrollPhoto {
+  to {
+    transform: translateY(30vh) scale(0.82);
+  }
+}
+@keyframes scrollShade {
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes scrollBig {
+  to {
+    transform: translateY(-12vh);
+    opacity: 0.1;
+  }
+}
+@keyframes scrollTitleLeft {
+  71.4% {
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-45vw);
+    opacity: 0;
+  }
+}
+@keyframes scrollTitleRight {
+  71.4% {
+    opacity: 0;
+  }
+  to {
+    transform: translateX(45vw);
+    opacity: 0;
+  }
+}
+@keyframes scrollLabel {
+  55.6% {
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+}
