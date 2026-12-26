@@ -12,7 +12,7 @@ import Contact from "./Contact";
 // huruf untuk logo "Tegar"
 const logoFont = Syne({ subsets: ["latin"], weight: "700" });
 
-// GANTI DENGAN ALAMAT EMAIL KAMU (dipakai tombol HIRE ME)
+// GANTI DENGAN ALAMAT EMAIL KAMU (tampil di bagian Contact)
 const EMAIL = "tegarefendi98@gmail.com";
 
 /* ========================================
@@ -126,7 +126,6 @@ export default function Home() {
       heroDescription:
         "I design and build complete websites, from the interface to the back end.",
       hireMe: "Hire Me",
-      hireSubject: "Project collaboration / job opportunity",
 
       photoAlt: "Photo of Mochammad Tegar",
     },
@@ -146,7 +145,6 @@ export default function Home() {
       heroDescription:
         "Saya merancang dan membangun website utuh, dari tampilan sampai back end.",
       hireMe: "Hire Saya",
-      hireSubject: "Kolaborasi project / lowongan kerja",
 
       photoAlt: "Foto Mochammad Tegar",
     },
@@ -395,19 +393,17 @@ export default function Home() {
     setMenuOpen(false);
   }
 
-  // TOMBOL HIRE ME: HP memakai mailto, desktop membuka Gmail di tab baru
+  // TOMBOL HIRE ME: meluncur ke form Contact, lalu form siap diketik
   function handleHireClick(event) {
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (isMobile) return;
-
     event.preventDefault();
+    setMenuOpen(false);
+    setActiveSection("contact");
 
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(
-      t.hireSubject
-    )}`;
-
-    window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    const form = document.querySelector("#contact form");
+    if (!form) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    form.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    window.dispatchEvent(new Event("portfolio:hire"));
   }
 
   // MEMILIH MENU
@@ -519,7 +515,7 @@ export default function Home() {
 
         {/* HIRE ME */}
         <a
-          href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.hireSubject)}`}
+          href="#contact"
           onClick={handleHireClick}
           className={styles.hire}
         >

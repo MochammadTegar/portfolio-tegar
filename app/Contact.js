@@ -7,7 +7,7 @@ import styles from "./Contact.module.css";
    CONTACT (bagian paling bawah)
    - judul mengetik, sama seperti section lain
    - kiri: status, email, lokasi, logo sosmed
-   - kanan: form (membuka Gmail / aplikasi email dengan pesan yang sudah terisi)
+   - kanan: form, pesan langsung terkirim ke email lewat /api/contact
    - footer kecil di paling bawah
 ======================================== */
 
@@ -43,6 +43,7 @@ const TEXT = {
     sent: "Message sent",
     sentNote: "Thank you! I'll get back to you soon.",
     failed: "Failed to send. Please try again or email me directly.",
+    hireDraft: "Hi Tegar, I'd like to discuss a job opportunity / project with you. ",
   },
   ID: {
     title: ["Hubungi", "Saya"],
@@ -65,6 +66,7 @@ const TEXT = {
     sent: "Pesan terkirim",
     sentNote: "Terima kasih! Saya akan segera membalas.",
     failed: "Gagal terkirim. Coba lagi atau email saya langsung.",
+    hireDraft: "Halo Tegar, saya ingin berdiskusi tentang lowongan kerja / proyek dengan Anda. ",
   },
 };
 
@@ -343,6 +345,24 @@ export default function Contact({ language = "EN", email = "" }) {
   }
 
   useEffect(() => () => clearTimeout(resetRef.current), []);
+
+  // TOMBOL HIRE ME (di navbar): isi awal pesan + kursor langsung di kolom yang masih kosong
+  const draftRef = useRef(t.hireDraft);
+  useEffect(() => {
+    draftRef.current = t.hireDraft;
+  }, [t.hireDraft]);
+  useEffect(() => {
+    function prepare() {
+      const area = areaRef.current;
+      const name = area.form.elements.namedItem("name");
+      if (!area.value.trim()) area.value = draftRef.current;
+      const target = name.value.trim() ? area : name;
+      target.focus({ preventScroll: true });
+      if (target === area) area.setSelectionRange(area.value.length, area.value.length);
+    }
+    window.addEventListener("portfolio:hire", prepare);
+    return () => window.removeEventListener("portfolio:hire", prepare);
+  }, []);
 
   return (
     <section id="contact" className={styles.contact}>
