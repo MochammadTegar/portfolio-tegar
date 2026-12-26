@@ -1,0 +1,1057 @@
+/* ========================================
+   GLOBAL HOME (TEMA GELAP)
+======================================== */
+.home {
+  --bg: #0a0a0c;
+  --text: #ffffff;
+  --muted: #9a9a9e;
+  --line: rgba(255, 255, 255, 0.14);
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-poppins), sans-serif;
+}
+.home * {
+  box-sizing: border-box;
+}
+.home a {
+  color: inherit;
+  text-decoration: none;
+}
+/* ========================================
+   NAVBAR
+======================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 999;
+  /* tampilan awal: selebar layar, transparan */
+  width: 100%;
+  height: 70px;
+  padding: 0 7%; /* segaris dengan teks hero */
+  transform: translateX(-50%);
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: rgba(10, 10, 12, 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition:
+    top 0.35s ease,
+    width 0.35s ease,
+    height 0.35s ease,
+    padding 0.35s ease,
+    border-radius 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease;
+}
+/* Saat di-scroll: latar gelap tipis, logo dan menu tidak bergeser */
+.header.scrolled {
+  top: 14px;
+  width: calc(86% + 56px); /* isi halaman + padding, jadi tetap segaris */
+  height: 46px;
+  padding: 0 27px;
+  border-color: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  background: rgba(14, 14, 17, 0.74);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+/* LOGO */
+.home .brand {
+  color: #e4e4e6;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+/* NAVIGATION */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-left: auto; /* menu berkumpul di kanan */
+}
+.nav a {
+  position: relative;
+  color: #6b6b70; /* lebih gelap supaya yang aktif menonjol */
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em; /* sama seperti tombol DOWNLOAD CV */
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.nav a:hover,
+.nav a.active {
+  color: #ffffff;
+}
+/* HIRE ME di navbar */
+.home .hire {
+  order: 1; /* paling kanan, sesudah bahasa */
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 28px; /* sama tinggi dengan switch bahasa */
+  padding: 0 14px;
+  border-radius: 999px;
+  /* perak, sama dengan huruf PORTFOLIO dan bingkai kartu */
+  background-color: #a3a3ab;
+  background-image: linear-gradient(#e4e4e6, rgba(228, 228, 230, 0));
+  color: #0a0a0c;
+  font-size: 9px; /* sama dengan EN / ID */
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+.home .hire:hover {
+  background-color: #ffffff;
+}
+.backdrop {
+  display: none;
+}
+.menuButton {
+  display: none;
+}
+/* ========================================
+   LANGUAGE SELECTOR
+======================================== */
+.languageSwitch {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 56px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  color: #9a9a9e;
+  font-family: var(--font-poppins), sans-serif;
+  cursor: pointer;
+  transition:
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+/* hover halus: garis dan tulisan hanya sedikit lebih terang */
+.languageSwitch:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: #b9b9bd;
+}
+.languageSwitch:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+/* tulisan EN / ID di sisi yang kosong */
+.switchText {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.languageSwitchId .switchText {
+  right: 33px;
+}
+/* bulatan perak bertuliskan bahasa yang aktif */
+.switchKnob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  /* perak, sama dengan tombol HIRE ME */
+  background-color: #a3a3ab;
+  background-image: linear-gradient(#e4e4e6, rgba(228, 228, 230, 0));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  color: #0a0a0c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.languageSwitchId .switchKnob {
+  transform: translateX(28px);
+}
+/* ========================================
+   HERO
+======================================== */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  --title-size: clamp(2rem, 3.8vw, 4rem);
+  padding: 100px 7% 36px;
+  container-type: inline-size; /* acuan lebar untuk teks raksasa */
+  overflow: hidden;
+}
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+}
+/* cahaya lembut di belakang badan */
+.glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: min(720px, 90vw);
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(140, 140, 150, 0.28),
+    rgba(10, 10, 12, 0) 68%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  pointer-events: none;
+}
+/* pembungkus untuk efek scroll (PORTFOLIO naik & memudar) */
+.bigMove {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* TEKS RAKSASA "PORTFOLIO" (berjalan ke samping tanpa putus) */
+.big {
+  position: absolute;
+  --gap: 0.16em; /* jarak antar kata */
+  top: 33%;
+  left: calc((100cqw - var(--hero-width)) / 2); /* mulai dari tepi kiri layar */
+  z-index: 2;
+  transform: translateY(-50%);
+  will-change: transform;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  /* lebar hero penuh (100cqw = lebar tanpa padding 7% kiri-kanan) */
+  --hero-width: calc(100cqw / 0.86);
+  /* 0.2255 = pas menyentuh tepi kiri & kanan untuk kata "PORTFOLIO" (font Oswald) */
+  font-family: var(--font-oswald), sans-serif;
+  font-size: calc(var(--hero-width) * 0.2255);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  padding-right: var(--gap);
+  background: linear-gradient(
+    180deg,
+    #e4e4e6 16%,
+    rgba(150, 150, 156, 0.7) 60%,
+    rgba(60, 60, 66, 0.25) 94%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* salinan kata kedua, supaya putarannya tidak terputus */
+.big::after {
+  margin-left: var(--gap);
+  content: "PORTFOLIO";
+}
+@keyframes bigMarquee {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0);
+  }
+}
+/* FOTO */
+.photoFrame {
+  /* tinggi baris tombol + jarak bawah, supaya foto menyentuh dasar hero */
+  --photo-drop: 90px;
+  position: absolute;
+  bottom: calc(var(--photo-drop) * -1);
+  left: 50%;
+  z-index: 3;
+  width: min(90vw, 760px);
+  height: calc(100% + var(--photo-drop));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* pembungkus untuk efek scroll (foto tertinggal, mengecil, meredup) */
+.photoMove {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, filter;
+}
+.photo {
+  object-fit: contain;
+  object-position: center bottom;
+}
+/* JUDUL (KIRI) */
+.front {
+  position: absolute;
+  bottom: 0;
+  left: -0.04em; /* tepi huruf pas di garis margin */
+  z-index: 4;
+  margin: 0;
+  color: #e4e4e6;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: var(--title-size);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+/* tiap kata bisa digeser sendiri saat scroll (membelah) */
+.titleLeft,
+.titleRight {
+  display: inline-block;
+  text-indent: 0; /* jangan ikut mewarisi text-indent judul */
+  will-change: transform, opacity;
+}
+/* samakan lebar FULLSTACK dengan DEVELOPER (huruf per huruf, jadi sedikit lebih rapat) */
+.titleLeft {
+  letter-spacing: 0.01em;
+}
+/* bawah foto memudar ke hitam */
+.heroFade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3; /* di atas foto, di bawah judul dan nama */
+  height: 30%;
+  background: linear-gradient(rgba(10, 10, 12, 0), #0a0a0c 85%);
+  pointer-events: none;
+}
+/* DESKRIPSI (KANAN): baris terakhir segaris dengan dasar judul */
+.heroDesc {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--title-size) * 0.058 - 7px);
+  z-index: 4;
+  width: min(340px, 32vw);
+  margin: 0;
+  color: #b9b9bd;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: right;
+  text-wrap: balance;
+}
+/* BARIS BAWAH */
+.heroActions {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+}
+.heroLabel {
+  position: absolute;
+  right: -0.12em;
+  /* segaris dengan puncak huruf judul (52px = tinggi baris tombol) */
+  bottom: calc(52px + var(--title-size) * 1.888 - 9px);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* ========================================
+   ABOUT
+======================================== */
+:global(html) {
+  scroll-behavior: smooth;
+}
+.about {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 70px;
+  padding: 130px 7% 120px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  scroll-margin-top: 80px;
+}
+.aboutLabel {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+.aboutHead h2 {
+  max-width: 460px;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+.aboutBody p {
+  max-width: 520px;
+  margin: 0 0 40px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.aboutList {
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aboutList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.aboutList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.aboutItemLabel {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.aboutItemValue {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+/* ========================================
+   HURUF NAVBAR (laptop & tablet): huruf biasa, tipis, lebih kecil
+======================================== */
+@media (min-width: 601px) {
+  .nav {
+    gap: 32px;
+  }
+  /* HIRE ME lebih dekat ke switch bahasa (jarak 14px) */
+  .home .hire {
+    margin-left: -14px;
+  }
+  .nav a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+/* ========================================
+   TABLET
+======================================== */
+@media (max-width: 900px) {
+  .header {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+  .header.scrolled {
+    width: calc(90% + 46px);
+    padding: 0 22px;
+  }
+  .nav {
+    gap: 24px;
+  }
+  .hero {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+  .heroLabel {
+    bottom: 12px;
+  }
+  .photoFrame {
+    height: calc(88% + var(--photo-drop));
+  }
+  .big {
+    top: 16%;
+    --hero-width: calc(100cqw / 0.9);
+  }
+  .about {
+    gap: 40px;
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+}
+/* ========================================
+   MOBILE
+======================================== */
+@media (max-width: 600px) {
+  /* NAVBAR: transparan di atas, saat di-scroll jadi kapsul gelap seperti di laptop */
+  .header,
+  .header.scrolled {
+    top: 10px;
+    gap: 4px;
+    width: calc(100% - 20px);
+    height: 56px;
+    padding: 0 3px 0 12px;
+    border-color: transparent;
+    border-radius: 999px;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .header.scrolled {
+    padding: 0 6px 0 20px;
+    border-color: rgba(255, 255, 255, 0.05);
+    background: rgba(14, 14, 17, 0.74);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+  /* menu terbuka: kapsul disembunyikan, panel menu yang jadi latarnya */
+  .header.scrolled:has(.navOpen) {
+    border-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* urutan: logo | bahasa | hamburger (HIRE ME ada di dalam menu) */
+  .home .brand {
+    order: 1;
+    font-size: 20px;
+  }
+  .languageSwitch {
+    order: 2;
+    margin-right: 0;
+    margin-left: auto;
+  }
+  /* HAMBURGER: 3 garis polos */
+  .menuButton {
+    order: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+  .menuButton:active {
+    transform: scale(0.9);
+  }
+  .menuButton span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: #ffffff;
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
+  /* jadi tanda X saat menu terbuka */
+  .menuButton[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .menuButton[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menuButton[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  /* BACKDROP: latar redup + blur saat menu terbuka */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    display: block;
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .backdropOpen {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s;
+  }
+  /* MENU: panel turun dari atas, menyatu dengan navbar */
+  .nav {
+    position: absolute;
+    top: -11px; /* menempel ke ujung atas layar */
+    left: -11px;
+    z-index: -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100vw;
+    height: 408px;
+    margin: 0;
+    padding: 92px 23px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0 0 28px 28px;
+    background: linear-gradient(#0d0d10, #17171b);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.45s cubic-bezier(0.5, 0, 0.2, 1),
+      visibility 0s linear 0.45s;
+  }
+  .navOpen {
+    clip-path: inset(0);
+    visibility: visible;
+    transition:
+      clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    height: 54px;
+    color: #9a9a9e;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0;
+    transform: translateY(-16px);
+    transition:
+      color 0.3s ease,
+      opacity 0.2s ease,
+      transform 0.3s ease;
+  }
+  .nav a.active,
+  .nav a:active {
+    color: #ffffff;
+  }
+  .nav a.active {
+    font-weight: 500;
+  }
+  /* muncul berurutan mengikuti turunnya panel */
+  .navOpen a {
+    opacity: 1;
+    transform: none;
+    transition:
+      color 0.3s ease,
+      opacity 0.5s var(--wait) ease-out,
+      transform 0.7s var(--wait) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav a:nth-child(1) {
+    --wait: 0.08s;
+  }
+  .nav a:nth-child(2) {
+    --wait: 0.13s;
+  }
+  .nav a:nth-child(3) {
+    --wait: 0.18s;
+  }
+  .nav a:nth-child(4) {
+    --wait: 0.23s;
+  }
+  /* HIRE ME di dasar panel */
+  .home .hire {
+    position: absolute;
+    top: 325px;
+    right: 12px;
+    left: 12px;
+    justify-content: center;
+    height: 48px;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .home .navOpen ~ .hire {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.5s 0.3s ease-out,
+      transform 0.7s 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s;
+  }
+  /* HERO */
+  .hero {
+    min-height: 100svh;
+    padding: 90px 22px 46px;
+  }
+  .stage {
+    min-height: 400px;
+  }
+  /* jalan tengah: wajah tetap besar, bahu kanan tidak terlalu terpotong */
+  .photoFrame {
+    --photo-drop: 82px;
+    left: calc(50% + 1.5vw);
+    width: 116vw;
+    height: calc(101% + var(--photo-drop));
+  }
+  .big {
+    /* mengikuti puncak kepala di semua ukuran HP */
+    top: max(9%, calc(100% + 82px - 167.5vw));
+    --hero-width: calc(100cqw + 44px);
+  }
+  /* FULLSTACK DEVELOPER satu baris, pas dari tepi kiri ke tepi kanan */
+  .front {
+    --word: 4.62em;
+    --shift: calc(100cqw + 0.04em - var(--word));
+    bottom: 0.452em;
+    padding-left: var(--shift);
+    font-size: 10.5cqw;
+    line-height: 0;
+    text-indent: calc(var(--shift) * -1);
+    white-space: nowrap;
+  }
+  .heroDesc {
+    display: none;
+  }
+  /* nama lengkap: di tengah, segaris dengan dasar judul */
+  .heroLabel {
+    right: 0;
+    bottom: -14px;
+    left: 0;
+    color: #d2d2d6;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-indent: 0.16em; /* menyeimbangkan jarak huruf terakhir */
+    white-space: nowrap;
+  }
+  .heroActions {
+    justify-content: center;
+    height: 36px;
+    padding-top: 0;
+  }
+  /* ABOUT */
+  .about {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 90px 22px 80px;
+    scroll-margin-top: 72px;
+  }
+  .aboutLabel {
+    margin-bottom: 16px;
+  }
+  .aboutBody p {
+    margin-bottom: 28px;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+}
+/* ========================================
+   HOME ENTRANCE ANIMATION
+======================================== */
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes heroPhotoIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+/* Setelah tirai naik: foto sudah ada lebih dulu, lalu yang lain menyusul
+   1. foto (sedikit mengecil ke ukuran asli)
+   2. navbar turun dari atas
+   3. PORTFOLIO naik dari balik garis
+   4. FULLSTACK DEVELOPER naik huruf per huruf
+   5. nama, deskripsi, tombol */
+.heroLetter {
+  display: inline-block;
+}
+.heroEntrance .photoFrame {
+  transform-origin: 50% 100%;
+  animation: heroPhotoSettle 1600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes heroPhotoSettle {
+  from {
+    transform: translateX(-50%) scale(1.04);
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+  }
+}
+.headerIn {
+  animation: headerDrop 900ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+@keyframes headerDrop {
+  from {
+    opacity: 0;
+    translate: 0 -20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* naik dari balik garis: bagian di bawah garis tidak terlihat */
+@keyframes heroRise {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-20% -5% 100% -5%);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+.heroEntrance .big {
+  animation:
+    heroRise 1100ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both,
+    bigMarquee 16s linear 1800ms infinite;
+}
+/* huruf judul: garis batasnya di dasar huruf */
+@keyframes heroLetterRise {
+  from {
+    translate: 0 1em;
+    clip-path: inset(-0.6em -0.2em 0.53em -0.2em);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-0.6em -0.2em -0.47em -0.2em);
+  }
+}
+.heroEntrance .heroLetter {
+  animation: heroLetterRise 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(1000ms + var(--i) * 45ms) both;
+}
+.heroEntrance .heroLabel {
+  animation: heroRise 900ms cubic-bezier(0.22, 1, 0.36, 1) 1600ms both;
+}
+/* deskripsi terbuka dari atas ke bawah, baris demi baris */
+@keyframes heroWipeDown {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+.heroEntrance .heroDesc {
+  animation: heroWipeDown 1000ms cubic-bezier(0.33, 1, 0.68, 1) 1500ms both;
+}
+.heroEntrance .heroActions {
+  animation: heroTextIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 1800ms both;
+}
+/* ========================================
+   LAPTOP & DESKTOP: FULLSTACK kiri, tombol tengah, DEVELOPER kanan
+======================================== */
+@media (min-width: 1001px) {
+  /* FULLSTACK muncul dari kiri ke kanan, DEVELOPER dari kanan ke kiri, bersamaan */
+  .heroEntrance .heroLetter {
+    animation-delay: calc(1000ms + var(--m) * 360ms);
+  }
+  .hero {
+    padding-bottom: 56px;
+  }
+  .big {
+    top: 31%;
+  }
+  /* ukuran & posisi foto tetap, hanya menyesuaikan jarak bawah yang baru */
+  .photoFrame {
+    --photo-drop: 58px;
+  }
+  /* FULLSTACK di kiri, DEVELOPER di kanan, ukuran dan garis dasar sama */
+  .hero {
+    --title-size: clamp(2.6rem, 4.6vw, 5rem);
+  }
+  .front {
+    /* lebar kata DEVELOPER, dipakai untuk menempelkannya ke tepi kanan */
+    --word: 4.62em;
+    --shift: calc(100cqw + 0.04em - var(--word));
+    bottom: 0.452em; /* dasar huruf tepat di batas bawah */
+    padding-left: var(--shift);
+    text-indent: calc(var(--shift) * -1); /* FULLSTACK kembali ke kiri */
+    line-height: 0; /* kedua kata berada di satu baris */
+    white-space: nowrap;
+  }
+  /* tombol di tengah, dasarnya segaris dengan dasar huruf */
+  .heroActions {
+    position: absolute;
+    right: 0;
+    bottom: 56px;
+    left: 0;
+    padding-top: 0;
+  }
+  .heroDesc {
+    display: none;
+  }
+  /* nama lengkap: di tengah, segaris dengan dasar judul */
+  .heroLabel {
+    right: 0;
+    bottom: -3px; /* dasar huruf nama segaris dengan dasar judul */
+    left: 0;
+    color: #d2d2d6;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-indent: 0.16em; /* menyeimbangkan jarak huruf terakhir */
+    white-space: nowrap;
+  }
+}
+/* ========================================
+   REDUCED MOTION
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .nav,
+  .nav a,
+  .menuButton span,
+  .languageSwitch,
+  .switchKnob,
+  .switchText {
+    transition: none;
+  }
+  .headerIn,
+  .heroEntrance .heroLabel,
+  .heroEntrance .big,
+  .heroEntrance .photoFrame,
+  .heroEntrance .heroLetter,
+  .heroEntrance .front,
+  .heroEntrance .heroDesc,
+  .heroEntrance .heroActions {
+    animation: none !important;
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* ========================================
+   OPENING: Hello Everyone → I'm ... → Welcome to my Portfolio Website
+   urutan waktunya diatur di INTRO_LINES (page.js)
+======================================== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; /* di atas navbar */
+  pointer-events: none;
+}
+/* tirai hitam, tulisannya ikut naik bersama tirai */
+.introCurtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0a0a0c;
+  transition: transform 700ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+.introOut .introCurtain {
+  transform: translateY(-100%);
+}
+/* semua kalimat bertumpuk di tengah layar */
+.introLine {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0 22px;
+  color: #e4e4e6;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+/* Hello Everyone & Welcome: Oswald huruf besar, sama dengan judul di Home */
+.introBig,
+.introMid {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.introBig {
+  font-size: clamp(36px, 4.4vw, 64px);
+}
+.introMid {
+  font-size: clamp(26px, 3vw, 44px);
+}
+.introSmall {
+  font-size: clamp(15px, 1.4vw, 19px);
+  font-weight: 500;
+}
+.introRow {
+  display: block;
+}
+/* tiap huruf: dari buram ke jelas, berurutan dari kiri */
+.introLetter,
+.introLetterGo {
+  display: inline-block;
+  animation: introLetterIn 550ms cubic-bezier(0.33, 1, 0.68, 1) var(--in) both;
+}
+/* kalimat yang nanti diganti: memudar lagi jadi buram */
+.introLetterGo {
+  animation:
+    introLetterIn 550ms cubic-bezier(0.33, 1, 0.68, 1) var(--in) both,
+    introLetterOut 400ms cubic-bezier(0.32, 0, 0.67, 0) var(--out) forwards;
+}
+@keyframes introLetterIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    translate: -0.15em 0;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+}
+@keyframes introLetterOut {
+  from {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

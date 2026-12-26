@@ -1,0 +1,420 @@
+/* ========================================
+   CONTACT
+======================================== */
+.contact {
+  --line: rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+  padding: 120px 7% 0;
+  background: #0a0a0c;
+  color: #e4e4e6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* judul + kalimat singkat di tengah, sama seperti HOW I WORK */
+.head {
+  text-align: center;
+}
+.title {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(28px, 4.1vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.title span {
+  color: #77777e;
+}
+.lead {
+  margin: 10px 0 0;
+  color: #9a9a9e;
+  font-size: 15px;
+}
+
+/* efek mengetik (sama seperti About dan Portfolio) */
+.title i {
+  font-style: normal;
+  opacity: 0;
+}
+.title .on {
+  opacity: 1;
+  transition: opacity 0.22s ease-out;
+}
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0.05em;
+  width: 0.06em;
+  height: 0.7em;
+  background: #e4e4e6;
+  opacity: 0;
+  pointer-events: none;
+}
+.caretShow {
+  opacity: 1;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+.caretFinish {
+  animation: caretBlink 1.1s ease-in-out infinite;
+}
+@keyframes caretBlink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  85% {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   ISI: kiri info, kanan form
+======================================== */
+.body {
+  position: relative; /* titik ukur untuk menyejajarkan kiri dan kanan */
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 80px;
+  margin-top: 64px;
+}
+.label {
+  color: #77777e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #e4e4e6;
+  font-size: 15px;
+  font-weight: 500;
+}
+/* titik hijau kalem (tanda "tersedia"), berkedip pelan tanpa cahaya */
+.status i {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4cb87a;
+  animation: statusPulse 2.4s ease-in-out infinite;
+}
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.intro {
+  margin: 16px 0 30px;
+  color: #b9b9bd;
+  text-align: justify; /* rata kiri-kanan, sama seperti About */
+}
+
+/* baris email & lokasi: garis tipis atas-bawah */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+.row::before,
+.row:last-of-type::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--line);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.2s + var(--d) * 0.08s);
+  content: "";
+}
+.row::before {
+  top: 0;
+}
+.row:last-of-type::after {
+  bottom: 0;
+}
+.value {
+  overflow: hidden;
+  color: #e4e4e6;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arrow {
+  width: 15px;
+  height: 15px;
+  color: #77777e;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s ease;
+}
+.row:hover .arrow {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* logo sosmed: tanpa lingkaran, abu-abu, putih saat ditunjuk */
+.connect {
+  display: block;
+  margin-top: 34px;
+}
+.socials {
+  display: flex;
+  gap: 22px;
+  margin-top: 16px;
+}
+.socials a {
+  display: block;
+  width: 21px;
+  height: 21px;
+  color: #9a9a9e;
+}
+.socials a:hover {
+  color: #ffffff;
+  translate: 0 -3px;
+}
+.socials svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* FORM: tanpa kotak, hanya garis bawah */
+.form {
+  display: flex; /* jarak antar baris tidak saling menumpuk, supaya bisa disejajarkan tepat */
+  flex-direction: column;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.field {
+  position: relative;
+  display: block;
+  margin-bottom: 26px;
+}
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #e4e4e6;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: none;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #4c4c53;
+}
+/* garis putih terisi dari kiri saat kolom diketik */
+.field::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: 1px solid #e4e4e6;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  content: "";
+}
+.field:focus-within::after {
+  transform: scaleX(1);
+}
+.field:focus-within .label {
+  color: #e4e4e6;
+}
+/* tombol selebar garis, tulisan kecil di bawahnya (rata tengah) */
+.send {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 6px;
+  color: #77777e;
+  font-size: 12px;
+  text-align: center;
+}
+/* tombol kapsul putih, gaya sama dengan HIRE ME */
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #e4e4e6;
+  color: #0a0a0c;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+.button .arrow {
+  color: inherit;
+}
+.button:hover {
+  background: #ffffff;
+}
+.button:hover .arrow {
+  transform: translate(2px, -2px);
+}
+/* saat mengirim */
+.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+/* setelah terkirim: tombol jadi bergaris dengan tanda centang */
+.button.done,
+.button.done:hover {
+  background: transparent;
+  color: #e4e4e6;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.button.done:hover .arrow {
+  transform: none;
+}
+.noteError {
+  color: #d08a84;
+}
+/* jebakan bot, disembunyikan dari pengunjung */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* FOOTER: satu baris di tengah */
+.footer {
+  margin-top: 110px;
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--line);
+  color: #77777e;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* muncul berurutan saat terlihat */
+.body [style*="--d"] {
+  transition:
+    opacity 0.9s ease-out calc(0.15s + var(--d) * 0.08s),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--d) * 0.08s),
+    color 0.3s ease,
+    translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .body [style*="--d"] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .in [style*="--d"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+.in .row::before,
+.in .row:last-of-type::after {
+  transform: none;
+}
+
+/* ========================================
+   TABLET & HP
+======================================== */
+@media (max-width: 900px) {
+  .contact {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+  .body {
+    gap: 50px;
+  }
+}
+@media (max-width: 760px) {
+  .contact {
+    padding: 90px 22px 0;
+  }
+  .title {
+    font-size: 9vw;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 40px;
+  }
+  .row {
+    grid-template-columns: 92px 1fr auto;
+  }
+  /* di HP teks panjang turun ke baris berikutnya, tidak terpotong */
+  .value {
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* tulisan CONNECT WITH ME dan logo di tengah, logo lebih rapat */
+  .connect {
+    text-align: center;
+  }
+  .socials {
+    justify-content: center;
+    gap: 26px;
+    margin-top: 20px;
+  }
+  /* di HP ukuran logo tetap seperti sebelumnya */
+  .socials a {
+    width: 24px;
+    height: 24px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .footer {
+    margin-top: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status i {
+    animation: none;
+  }
+}

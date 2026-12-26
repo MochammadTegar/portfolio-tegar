@@ -1,0 +1,306 @@
+/* ========================================
+   CARA KERJA
+======================================== */
+.process {
+  --line: rgba(255, 255, 255, 0.14);
+  position: relative;
+  z-index: 1;
+  padding: 120px 7% 0;
+  overflow: clip; /* bukan hidden, supaya bagian yang menempel tetap bisa menempel */
+  background: #0a0a0c;
+  color: #e4e4e6;
+  font-size: 14px;
+  line-height: 1.8;
+  scroll-margin-top: 60px;
+}
+
+/* judul + kalimat singkat di tengah, sama seperti PORTFOLIO SHOWCASE */
+.head {
+  text-align: center;
+}
+
+/* LAPTOP: section menempel selama garis waktu terisi (jarak scroll 120% layar) */
+@media (min-width: 761px) and (min-height: 560px) {
+  .process {
+    padding-top: 0;
+  }
+  .pin {
+    height: 220vh;
+  }
+  .sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    padding-top: 40px; /* memberi ruang untuk navbar */
+  }
+}
+
+/* judul + kalimat singkat */
+.title {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(28px, 4.1vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.title span {
+  color: #77777e;
+}
+.lead {
+  margin: 10px 0 0;
+  color: #9a9a9e;
+  font-size: 15px;
+}
+
+/* efek mengetik (sama seperti About dan Portfolio) */
+.title i {
+  font-style: normal;
+  opacity: 0;
+}
+.title .on {
+  opacity: 1;
+  transition: opacity 0.22s ease-out;
+}
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0.05em;
+  width: 0.06em;
+  height: 0.7em;
+  background: #e4e4e6;
+  opacity: 0;
+  pointer-events: none;
+}
+.caretShow {
+  opacity: 1;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+.caretFinish {
+  animation: caretBlink 1.1s ease-in-out infinite;
+}
+@keyframes caretBlink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  85% {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   TIGA LANGKAH
+======================================== */
+/* garis waktu: garis tipis abu, bagian putihnya terisi mengikuti scroll */
+.steps {
+  --p: 0; /* 0 = kosong, 1 = penuh (diatur dari Process.js) */
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 40px;
+  margin: 64px 0 0;
+  padding: 44px 0 0;
+  list-style: none;
+}
+.steps::before,
+.steps::after {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  content: "";
+}
+.steps::before {
+  background: rgba(255, 255, 255, 0.12);
+}
+.steps::after {
+  background: #e4e4e6;
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+}
+/* langkah yang belum dilewati garis: redup */
+.steps li {
+  position: relative;
+  opacity: 0.3;
+  transition: opacity 0.6s ease;
+}
+.steps li.on {
+  opacity: 1;
+}
+/* titik di garis: kosong, lalu terisi putih saat garis sampai */
+.dot {
+  position: absolute;
+  top: -44px;
+  left: -6px;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #77777e;
+  border-radius: 50%;
+  background: #0a0a0c;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.on .dot {
+  border-color: #e4e4e6;
+  background: #e4e4e6;
+  transform: scale(1.1);
+}
+.num {
+  display: block;
+  color: #9a9a9e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.steps h3 {
+  margin: 14px 0 12px;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(28px, 2.7vw, 40px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.steps p {
+  margin: 0;
+  color: #b9b9bd;
+  text-align: justify; /* rata kiri-kanan, sama seperti About */
+}
+.steps small {
+  display: block;
+  margin-top: 16px;
+  color: #77777e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   PITA "LET'S WORK TOGETHER"
+======================================== */
+.band {
+  margin: 110px -7.5% 0; /* selebar layar */
+  padding: 0 0 20px; /* dekat ke Contact, pita jadi jembatan */
+  text-align: center;
+}
+.bandMask {
+  overflow: hidden;
+  /* ujung kiri dan kanan memudar */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+.bandBig,
+.bandSmall {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+.bandBig {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(32px, 4.1vw, 72px); /* sama dengan judul HOW I WORK */
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.bandBig span {
+  padding-right: 0.45em;
+  color: #77777e; /* abu redup, tidak menyaingi judul section */
+}
+/* selang-seling terang dan gelap */
+.bandBig span:nth-child(even) {
+  color: #1c1c21;
+}
+.bandSmall {
+  margin-top: 16px;
+  color: #3c3c42;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.bandSmall span {
+  padding-right: 2.2em;
+}
+
+/* LAPTOP (saat menempel): jarak langkah ke pita selalu ±140px di semua tinggi layar,
+   sisa ruang kosong di bawah langkah (--rest, dari Process.js) dikurangi */
+@media (min-width: 761px) and (min-height: 560px) {
+  .band {
+    margin-top: calc(140px - var(--rest, 0px));
+  }
+}
+
+/* ========================================
+   TABLET & HP
+======================================== */
+@media (max-width: 900px) {
+  .process {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+  .band {
+    margin-right: -5.5%;
+    margin-left: -5.5%;
+  }
+}
+@media (max-width: 760px) {
+  .process {
+    padding: 90px 22px 0;
+  }
+  .title {
+    margin-left: 0;
+    font-size: 9vw;
+  }
+  /* di HP garis waktunya tegak di kiri */
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-top: 40px;
+    padding: 0 0 0 30px;
+  }
+  .steps::before,
+  .steps::after {
+    top: 6px;
+    right: auto;
+    bottom: 0;
+    left: 6px;
+    width: 1px;
+    height: auto;
+  }
+  .steps::after {
+    transform: scaleY(var(--p));
+    transform-origin: 50% 0;
+  }
+  .dot {
+    top: 0;
+    left: -30px;
+  }
+  .band {
+    margin: 64px -22px 0;
+    padding-bottom: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steps li,
+  .dot {
+    transition: none;
+  }
+}

@@ -1,0 +1,1322 @@
+/* ========================================
+   PORTFOLIO
+======================================== */
+.portfolio {
+  --line: rgba(255, 255, 255, 0.14);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: #0a0a0c;
+  color: #e4e4e6;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.portfolio :focus-visible {
+  outline: 2px solid #e4e4e6;
+  outline-offset: 4px;
+}
+.portfolio [hidden] {
+  display: none;
+}
+.heading {
+  margin: 0 0 0 -0.04em;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(28px, 4.1vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.heading span {
+  display: block;
+  color: #77777e;
+  text-wrap: balance;
+}
+/* halaman isi map: layar penuh di atas website, navbar tetap terlihat */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 990; /* di bawah navbar (999) */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* scroll tidak tembus ke halaman di belakang */
+  /* di luar .home, jadi huruf dan tautan diatur ulang di sini */
+  font-family: var(--font-poppins), sans-serif;
+  animation: layerIn 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.layer * {
+  box-sizing: border-box;
+}
+.layer a {
+  color: inherit;
+  text-decoration: none;
+}
+@keyframes layerIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    animation: none;
+  }
+}
+/* tombol kembali */
+.portfolio .return {
+  position: absolute;
+  top: 78px;
+  left: 7%;
+  z-index: 210;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: none;
+  color: #b9b9bd;
+  font-size: 13px;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.return svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .portfolio .return:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+  }
+  .return:hover svg {
+    transform: translateX(-3px);
+  }
+}
+/* ========================================
+   TIGA MAP
+======================================== */
+.folders {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(34px, 6vh, 64px);
+  min-height: max(100vh, 660px);
+  padding: 96px 7% 44px;
+}
+/* judul PORTFOLIO SHOWCASE + kalimat singkat */
+.intro {
+  margin-bottom: clamp(24px, 7vh, 64px); /* judul sedikit naik, tidak mepet ke map */
+  text-align: center;
+}
+/* efek mengetik: tiap huruf memudar masuk */
+.typing {
+  position: relative;
+}
+.typing i {
+  font-style: normal;
+  opacity: 0;
+}
+.typing .on {
+  opacity: 1;
+  transition: opacity 0.22s ease-out;
+}
+/* kursor meluncur mengikuti huruf */
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0.05em;
+  width: 0.06em;
+  height: 0.7em; /* tinggi pastinya dihitung dari font (lihat Portfolio.js) */
+  background: #e4e4e6;
+  opacity: 0;
+  pointer-events: none;
+}
+.caretShow {
+  opacity: 1;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+/* selesai: kursor tetap ada dan berkedip halus */
+.caretFinish {
+  animation: caretBlink 1.1s ease-in-out infinite;
+}
+@keyframes caretBlink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  85% {
+    opacity: 0;
+  }
+}
+.intro .heading {
+  margin-left: 0;
+}
+.intro .heading span {
+  display: inline;
+}
+.intro p {
+  max-width: 460px;
+  margin: 14px auto 0;
+  color: #9a9a9e;
+  font-size: 15px;
+}
+.waiting .intro {
+  opacity: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3.6vw, 56px);
+}
+.folder {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 336 / 268;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s;
+  -webkit-tap-highlight-color: transparent;
+}
+.waiting .heading,
+.waiting .folder {
+  opacity: 0;
+}
+.folder > * {
+  position: absolute;
+}
+.behind {
+  inset: 17% 3.5% 5%;
+  border-radius: 18px;
+  background: #26262c;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
+}
+/* kertas di dalam map */
+.paper {
+  display: block;
+  overflow: hidden;
+  border-radius: 7px;
+  outline: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  transition: transform 0.75s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paper1 {
+  top: 17%;
+  left: 7%;
+  width: 47%;
+  transform: rotate(-5deg);
+}
+.paper2 {
+  top: 20%;
+  right: 7%;
+  width: 47%;
+  transform: rotate(5deg);
+}
+.paper3 {
+  top: 5%;
+  left: 36.5%;
+  width: 27%;
+  transform: rotate(1deg);
+}
+.certificate .paper3 {
+  top: 6%;
+  left: 25%;
+  width: 50%;
+  transform: rotate(-1deg);
+}
+.word {
+  display: flex;
+  align-items: flex-start;
+  width: 35%;
+  padding: 5% 5% 0;
+  aspect-ratio: 0.82;
+  background: #3a3a42;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(15px, 1.75vw, 28px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.word.paper2 {
+  justify-content: flex-end;
+  background: #16161a;
+}
+.word.paper3 {
+  left: 33%;
+  background: #e4e4e6;
+  color: #0a0a0c;
+}
+/* kaca di depan */
+.front {
+  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 336 174' preserveAspectRatio='none'%3E%3Cpath d='M22 .5H132C156 .5 154 40 180 40H314A21.5 21.5 0 0 1 335.5 62V152A21.5 21.5 0 0 1 314 173.5H22A21.5 21.5 0 0 1 .5 152V22A21.5 21.5 0 0 1 22 .5Z'/%3E%3C/svg%3E");
+  inset: 35% 0 0;
+  background: linear-gradient(160deg, rgba(90, 90, 100, 0.65), rgba(36, 36, 42, 0.85) 62%);
+  -webkit-backdrop-filter: blur(13px) saturate(150%);
+  backdrop-filter: blur(13px) saturate(150%);
+  -webkit-mask: var(--shape) 0 0 / 100% 100%;
+  mask: var(--shape) 0 0 / 100% 100%;
+}
+.edge {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  overflow: visible;
+}
+.label {
+  bottom: 8.5%;
+  left: 7.5%;
+}
+.label small {
+  display: block;
+  color: #c9c9ce;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.label b {
+  display: block;
+  margin-top: 4px;
+  color: #ffffff;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(25px, 2.5vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.arrow {
+  right: 7.5%;
+  bottom: 11%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: #ffffff;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.arrow svg {
+  width: 15px;
+  height: 15px;
+}
+/* disentuh: isi map naik, map lain meredup */
+@media (hover: hover) {
+  .row:hover .folder {
+    opacity: 0.5;
+  }
+  .row .folder:hover {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+  .folder:hover .paper1 {
+    transform: translate(-5%, -17%) rotate(-10deg);
+  }
+  .folder:hover .paper2 {
+    transform: translate(5%, -15%) rotate(10deg);
+  }
+  .folder:hover .paper3 {
+    transform: translateY(-15%) rotate(1deg);
+  }
+  .folder:hover .arrow {
+    background: #ffffff;
+    color: #0a0a0c;
+  }
+}
+.portfolio .folder:focus-visible {
+  border-radius: 20px;
+  outline-offset: 8px;
+}
+/* ========================================
+   TEKS PETUNJUK (dipakai Sertifikat)
+======================================== */
+.hint {
+  max-width: 280px;
+  margin: 14px 0 0;
+  color: #9a9a9e;
+}
+.forTouch {
+  display: none;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+/* ========================================
+   TECH STACK: dinding pigura, tiga baris di tengah
+======================================== */
+.techStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(100vh, 660px);
+  padding: 120px 7% 56px;
+  text-align: center;
+}
+.techLead {
+  max-width: 420px;
+  margin: 12px 0 0;
+  color: #9a9a9e;
+}
+.techWall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  margin-top: 36px;
+}
+.techGroup h4 {
+  margin: 0 0 14px;
+  color: #77777e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.techGroup ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* satu pigura */
+.techGroup li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #0f0f12;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: #77777e;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s,
+    color 0.35s,
+    background-color 0.35s;
+  animation: rise 0.9s var(--wait) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.techGroup svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+.techGroup span {
+  color: #9a9a9e;
+  font-size: 11.5px;
+  line-height: 1.2;
+  transition: color 0.35s;
+}
+@media (hover: hover) {
+  .techGroup li:hover {
+    background: #141418;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    color: #e4e4e6;
+    transform: translateY(-4px);
+  }
+  .techGroup li:hover span {
+    color: #e4e4e6;
+  }
+}
+/* ========================================
+   PROJECT: meja putar
+======================================== */
+.wheel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(100vh, 660px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.wheel:active {
+  cursor: grabbing;
+}
+/* ========================================
+   JUDUL RAKSASA DI BELAKANG GAMBAR
+======================================== */
+.titles {
+  position: absolute;
+  top: 96px;
+  right: 0;
+  left: 0;
+  height: clamp(200px, 31vh, 370px);
+  pointer-events: none;
+}
+.titles b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.14;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.titles span {
+  display: inline-block;
+  justify-self: center;
+  min-width: max-content;
+  transform: translateY(calc(112% + 12vh));
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.84, 0);
+}
+.titles .on span {
+  transform: none;
+  transition: transform 0.9s 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* ========================================
+   GAMBAR LAPTOP DAN HP
+======================================== */
+.ring {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+}
+.object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* will-change diatur dari JS: hanya aktif saat berputar */
+}
+.object.on {
+  cursor: pointer;
+}
+.object img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.laptop {
+  width: var(--laptop);
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  outline: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+.mini {
+  position: absolute;
+  right: -6.5%;
+  bottom: -9%;
+  width: 25.5%;
+  padding: 1.1%;
+  border-radius: calc(var(--laptop) * 0.034);
+  outline: 1px solid rgba(255, 255, 255, 0.3);
+  background: #111114;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8);
+}
+.mini img {
+  border-radius: calc(var(--laptop) * 0.024);
+}
+.phone {
+  width: var(--phone);
+  padding: 7px;
+  border-radius: 30px;
+  outline: 1px solid rgba(255, 255, 255, 0.3);
+  background: #111114;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+.phone img {
+  border-radius: 24px;
+}
+/* makin ke belakang makin gelap */
+.screen::after,
+.mini::after,
+.phone::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0a0a0c;
+  opacity: var(--dark, 0);
+  content: "";
+}
+/* ========================================
+   KETERANGAN DAN TOMBOL
+======================================== */
+.foot {
+  position: relative;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 0 7% 36px; /* segaris dengan navbar */
+}
+.info {
+  display: grid;
+  flex: 1;
+  max-width: 440px;
+}
+.info > div {
+  grid-area: 1 / 1;
+  align-self: end;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+.info .on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s 0.25s,
+    transform 0.8s 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s;
+}
+.info h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.info p {
+  margin: 0;
+  color: #b9b9bd;
+}
+.info .tools,
+.detail footer .tools {
+  margin-top: 4px;
+  color: #9a9a9e;
+  font-size: 13px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+}
+/* jarak antara panah dan tombol */
+.actions .round + .main,
+.actions .round + .link {
+  margin-left: 16px;
+}
+.portfolio button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.round {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: none;
+  color: #b9b9bd;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.round svg {
+  width: 15px;
+  height: 15px;
+}
+/* ukuran dan huruf sama dengan tombol HIRE ME dan DOWNLOAD CV */
+.main,
+.actions .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+.main {
+  background: #ffffff;
+  color: #0a0a0c;
+}
+.actions .link {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.link svg {
+  width: 13px;
+  height: 13px;
+}
+@media (hover: hover) {
+  .round:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+  }
+  .main:hover {
+    background: #e4e4e6;
+  }
+  .actions .link:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+/* ========================================
+   HALAMAN DETAIL
+======================================== */
+.detail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: #e4e4e6;
+  touch-action: pan-x;
+  cursor: default;
+}
+.portfolio .detail {
+  outline: 0;
+}
+.detail::backdrop {
+  background: none;
+}
+.back {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0c;
+}
+.body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.detail header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 7% 16px;
+}
+.detail h3 {
+  margin: 0 auto 0 0;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+.switch button {
+  height: 28px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #b9b9bd;
+  font-size: 12px;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.switch button[aria-pressed="true"] {
+  background: #e4e4e6;
+  color: #0a0a0c;
+  font-weight: 600;
+}
+/* deretan screenshot */
+.strip {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--gap);
+  padding-inline: var(--side);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+.strip.fits {
+  justify-content: center;
+  cursor: default;
+}
+.strip figure {
+  flex: none;
+  margin: 0;
+  scroll-snap-align: center;
+  opacity: 0.35;
+  transition: opacity 0.45s;
+}
+.strip figure.on,
+.strip.fits figure {
+  opacity: 1;
+}
+.frame {
+  width: var(--size);
+  overflow: hidden;
+  border-radius: 10px;
+  outline: 1px solid rgba(255, 255, 255, 0.15);
+}
+.frame img,
+.fly img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.phoneStrip .frame {
+  padding: 7px;
+  border-radius: 30px;
+  outline-color: rgba(255, 255, 255, 0.3);
+  background: #111114;
+}
+.phoneStrip img {
+  border-radius: 24px;
+}
+.strip figcaption {
+  padding-top: 12px;
+  color: #b9b9bd;
+  font-size: 13px;
+  text-align: center;
+}
+.detail footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 16px 7% 30px;
+}
+.detail footer p {
+  max-width: 520px;
+  margin: 0;
+  color: #b9b9bd;
+}
+/* salinan gambar saat membesar dan mengecil */
+.fly {
+  position: fixed;
+  z-index: 5;
+  box-sizing: border-box;
+  overflow: hidden;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+/* ========================================
+   SERTIFIKAT: tumpukan kartu
+======================================== */
+.deck {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  align-items: center;
+  gap: 5%;
+  min-height: max(100vh, 660px);
+  padding: 130px 7% 56px;
+}
+.deck .hint {
+  max-width: 300px;
+}
+/* angka 01 / 05 */
+.num {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 32px;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(44px, 5.4vw, 78px);
+  font-weight: 700;
+  line-height: 1;
+}
+.numNow {
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+}
+.numNow span {
+  display: block;
+  animation: numUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes numUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+.numAll {
+  color: #4c4c53;
+  font-size: 0.5em;
+}
+/* garis progres */
+.bars {
+  display: flex;
+  gap: 6px;
+  max-width: 260px;
+  margin-top: 16px;
+}
+.bars i {
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.bars i::after {
+  display: block;
+  height: 100%;
+  background: #e4e4e6;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  content: "";
+}
+.bars i.on::after {
+  transform: none;
+}
+/* nama sertifikat */
+.meta {
+  min-height: 80px;
+  margin: 22px 0 10px;
+}
+.meta div {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.meta b {
+  display: block;
+  max-width: 330px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.meta small {
+  display: block;
+  margin-top: 4px;
+  color: #9a9a9e;
+  font-size: 13px;
+}
+/* tumpukan */
+.deckArea {
+  display: grid;
+  place-items: center;
+}
+.deckPile {
+  position: relative;
+  width: min(100%, 640px);
+  aspect-ratio: 1.42;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.deckPile:active {
+  cursor: grabbing;
+}
+.portfolio .deckPile:focus-visible {
+  border-radius: 12px;
+  outline-offset: 10px;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s;
+}
+.card[data-hover="1"] {
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.5s;
+}
+.card[data-drag="1"] {
+  transition: none;
+}
+/* dua sisi kartu */
+.flip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card[data-flipped="1"] .flip {
+  transform: rotateY(180deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  outline: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.faceFront {
+  background: #ffffff;
+}
+.faceFront img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.faceBack {
+  display: flex;
+  flex-direction: column;
+  padding: 6% 7%;
+  background: #141418;
+  transform: rotateY(180deg);
+}
+.backTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.backNo {
+  color: #4c4c53;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1;
+}
+.tag {
+  height: 26px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #b9b9bd;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.backTitle {
+  margin-top: auto;
+  color: #e4e4e6;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.backFrom {
+  margin-top: 8px;
+  color: #9a9a9e;
+  font-size: 13px;
+}
+.backText {
+  max-width: 90%;
+  margin: 14px 0 0;
+  color: #b9b9bd;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.backHint {
+  margin-top: auto;
+  padding-top: 14px;
+  color: #77777e;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+/* kartu di belakang makin gelap */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0c;
+  opacity: var(--dark, 0);
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+/* ========================================
+   TABLET
+======================================== */
+@media (max-width: 900px) {
+  .foot,
+  .detail header,
+  .detail footer,
+  .folders,
+  .techStack,
+  .deck {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+  .portfolio .return {
+    left: 5%;
+  }
+}
+/* ========================================
+   MOBILE
+======================================== */
+@media (max-width: 760px) {
+  .wheel {
+    min-height: max(100svh, 640px);
+  }
+  .portfolio .return {
+    top: 76px;
+    left: 22px;
+    height: 40px;
+  }
+  .folders {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 100px 22px 56px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .folder {
+    aspect-ratio: 336 / 232;
+  }
+  .word {
+    font-size: 21px;
+  }
+  .label b {
+    font-size: 30px;
+  }
+  .techStack {
+    justify-content: flex-start;
+    min-height: 100svh;
+    padding: 146px 22px 64px;
+  }
+  .techWall {
+    gap: 28px;
+    margin-top: 34px;
+  }
+  .techGroup ul {
+    gap: 8px;
+  }
+  .techGroup li {
+    width: calc((100vw - 68px) / 4);
+    gap: 9px;
+    border-radius: 10px;
+  }
+  .techGroup svg {
+    width: 26px;
+    height: 26px;
+  }
+  .techGroup span {
+    font-size: 10.5px;
+  }
+  .deck {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0;
+    min-height: 100svh;
+    padding: 146px 22px 64px;
+  }
+  .num {
+    margin-top: 22px;
+  }
+  .meta {
+    min-height: 76px;
+    margin-top: 14px;
+  }
+  .deckArea {
+    margin-top: 64px; /* ujung kartu belakang tidak mepet ke nama sertifikat */
+  }
+  /* teks sertifikat di tengah, segaris dengan kartu dan tombol panah */
+  .deck .heading {
+    margin-left: 0;
+    text-align: center;
+  }
+  .deck .hint {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+  .num {
+    justify-content: center;
+  }
+  .bars {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+  .meta {
+    text-align: center;
+  }
+  .meta b {
+    margin-right: auto;
+    margin-left: auto;
+  }
+  /* tombol panah pindah ke bawah kartu, di tengah */
+  .deckSide {
+    display: contents;
+  }
+  .deckArea {
+    order: 1;
+  }
+  .deck .actions {
+    order: 2;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  /* sedikit lebih kecil supaya kartu yang dikipas tidak keluar layar */
+  .deckPile {
+    width: 90%;
+  }
+  .face {
+    border-radius: 8px;
+  }
+  .faceBack {
+    padding: 5% 6%;
+  }
+  .backText {
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+  .backHint {
+    display: none;
+  }
+  .tag {
+    height: 22px;
+    font-size: 9px;
+    line-height: 20px;
+  }
+  .titles {
+    top: 104px;
+    height: 17vh;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 0 22px 28px;
+  }
+  .info {
+    max-width: none;
+  }
+  /* di HP sedikit lebih besar supaya mudah disentuh */
+  .round {
+    width: 42px;
+    height: 42px;
+  }
+  .main,
+  .actions .link {
+    height: 42px;
+  }
+  .actions .round + .main,
+  .actions .round + .link {
+    margin-left: auto;
+  }
+  .detail header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 22px 12px;
+  }
+  .switch {
+    order: 3;
+    width: 100%;
+  }
+  .switch button {
+    flex: 1;
+    height: 36px;
+  }
+  .detail footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 12px 22px 24px;
+  }
+  .detail footer .link {
+    margin-left: auto;
+  }
+}
+/* HP kecil */
+@media (max-width: 385px) {
+  .actions {
+    gap: 6px;
+  }
+  .main,
+  .actions .link {
+    padding: 0 12px;
+  }
+}
+/* layar sentuh: petunjuk "ketuk" */
+@media (hover: none), (max-width: 760px) {
+  .forMouse {
+    display: none;
+  }
+  .forTouch {
+    display: inline;
+  }
+}
+/* ========================================
+   REDUCED MOTION
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+  .titles span,
+  .titles .on span,
+  .info > div,
+  .info .on,
+  .strip figure,
+  .folder,
+  .paper,
+  .techGroup li,
+  .card,
+  .flip,
+  .numNow span,
+  .meta div,
+  .bars i::after {
+    transition: none;
+    animation: none;
+  }
+}
