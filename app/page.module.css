@@ -1160,3 +1160,105 @@
     opacity: 0;
   }
 }
+
+/* ========================================
+   EFEK PORTFOLIO KE CARA KERJA (dijalankan browser, bukan JavaScript)
+   judul naik memudar, tiga folder membelah sambil meredup,
+   mengikuti section Cara Kerja yang naik menutupinya.
+   Browser lama tetap memakai hitungan JavaScript di page.js.
+======================================== */
+@supports (timeline-scope: --process) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home {
+      timeline-scope: --process;
+    }
+    .home :global(#process) {
+      view-timeline: --process block;
+    }
+    .home :global(#portfolio [data-intro]),
+    .home :global(#portfolio [data-folder]) {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --process;
+      animation-range: entry 0% entry 100%;
+    }
+    .home :global(#portfolio [data-intro]) {
+      animation-name: splitIntro;
+    }
+    /* laptop: kiri, tengah turun, kanan */
+    .home :global(#portfolio [data-folder="project"]) {
+      animation-name: splitLeft;
+    }
+    .home :global(#portfolio [data-folder="certificate"]) {
+      animation-name: splitDown;
+    }
+    .home :global(#portfolio [data-folder="stack"]) {
+      animation-name: splitRight;
+    }
+    /* HP (folder bertumpuk): kiri, kanan, kiri */
+    @media (max-width: 760px) {
+      .home :global(#portfolio [data-folder="project"]),
+      .home :global(#portfolio [data-folder="stack"]) {
+        animation-name: splitLeftPhone;
+      }
+      .home :global(#portfolio [data-folder="certificate"]) {
+        animation-name: splitRightPhone;
+      }
+    }
+  }
+}
+@keyframes splitIntro {
+  62.5% {
+    opacity: 0;
+  }
+  to {
+    translate: 0 -90px;
+    opacity: 0;
+  }
+}
+@keyframes splitLeft {
+  90.9% {
+    opacity: 0;
+  }
+  to {
+    translate: -22vw 12vh;
+    opacity: 0;
+  }
+}
+@keyframes splitDown {
+  90.9% {
+    opacity: 0;
+  }
+  to {
+    translate: 0 25vh;
+    opacity: 0;
+  }
+}
+@keyframes splitRight {
+  90.9% {
+    opacity: 0;
+  }
+  to {
+    translate: 22vw 12vh;
+    opacity: 0;
+  }
+}
+@keyframes splitLeftPhone {
+  90.9% {
+    opacity: 0;
+  }
+  to {
+    translate: -35vw 10vh;
+    opacity: 0;
+  }
+}
+@keyframes splitRightPhone {
+  90.9% {
+    opacity: 0;
+  }
+  to {
+    translate: 35vw 10vh;
+    opacity: 0;
+  }
+}

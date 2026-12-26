@@ -312,8 +312,10 @@ export default function Home() {
   // EFEK PORTFOLIO KE CARA KERJA (bahasa gerak sama dengan Home ke About):
   // judul naik dan memudar, tiga folder membelah (kiri, tengah turun, kanan) sambil meredup,
   // section Cara Kerja naik menutupinya. About dan Contact cukup muncul memudar (sudah ada di section-nya).
+  // Browser modern: dijalankan CSS (bagian paling bawah page.module.css) supaya mulus di HP.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (CSS.supports("timeline-scope: --process")) return;
 
     const portfolio = document.getElementById("portfolio");
     const next = document.getElementById("process");
